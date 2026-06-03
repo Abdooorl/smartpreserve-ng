@@ -5,6 +5,7 @@ import SensorPanel from './SensorPanel.jsx';
 import SensorCharts from './SensorCharts.jsx';
 import PowerTierDisplay from './PowerTierDisplay.jsx';
 import AlertFeed from './AlertFeed.jsx';
+import EventTriggerPanel from './EventTriggerPanel.jsx';
 import SolutionPanel from './SolutionPanel.jsx';
 import ActiveSolutionsPanel from './ActiveSolutionsPanel.jsx';
 import SystemLogPanel from './SystemLogPanel.jsx';
@@ -249,10 +250,13 @@ export default function Dashboard() {
         {activeTab === 'active_fixes' && <ActiveSolutionsPanel />}
       </main>
 
-      {/* ── Right Sidebar: Alerts + System Log ─────────────────── */}
+      {/* ── Right Sidebar: Alerts + Triggers + System Log ─────────────────── */}
       <aside className="dashboard-right" style={{ gridRow: '2 / span 2', display: 'flex', flexDirection: 'column' }}>
         <div style={{ flex: 1, overflow: 'hidden', borderBottom: '1px solid var(--border-color)' }}>
           <AlertFeed />
+        </div>
+        <div style={{ flexShrink: 0, borderBottom: '1px solid var(--border-color)' }}>
+          <EventTriggerPanel />
         </div>
         <div style={{ flex: 1, overflow: 'hidden' }}>
           <SystemLogPanel />
