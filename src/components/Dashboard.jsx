@@ -14,7 +14,7 @@ import SpoilageCostPanel from './SpoilageCostPanel.jsx';
 
 function formatClock(elapsed) {
   if (!elapsed && elapsed !== 0) return '00:00';
-  const totalSeconds = Math.floor(elapsed / 1000);
+  const totalSeconds = Math.floor(elapsed);
   const mm = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
   const ss = (totalSeconds % 60).toString().padStart(2, '0');
   return `${mm}:${ss}`;
